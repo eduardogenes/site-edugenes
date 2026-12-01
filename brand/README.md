@@ -1,5 +1,10 @@
 # edugenes · Pacote de marca — instruções de implementação
 
+> **Fonte da identidade:** `~/workspace/personal/edugenes-marca/02-identidade/` (SVGs, PNGs e o gerador).
+> Desde 01/12/2026 todo o pacote segue a **variação B** do ícone (listras mais compridas e mais finas,
+> canto do tile com raio 88); a escada do símbolo completo foi redesenhada com as mesmas proporções.
+> Atualize aqui copiando de lá; não edite os arquivos à mão.
+
 > **Para o Claude Code:** este documento é NORMATIVO. Os arquivos desta pasta são os
 > assets FINAIS da marca edugenes (não são referências a recriar — use-os como estão).
 > Não recolorir, não esticar, não redesenhar, não substituir por aproximações.
@@ -152,6 +157,7 @@ Em fundo escuro: trocar `--brand-tinta` → `--brand-dark-paper` no texto e usar
 | `svg/favicon-barras.svg` | Só as 4 barras, fundo transparente | Base vetorial do favicon; sobre qualquer fundo escuro |
 | `svg/favicon-tile-escuro.svg` | Barras em tile quadrado arredondado tinta | **→ favicon.svg do site** |
 | `svg/favicon-circulo-escuro.svg` | Barras em círculo tinta | Plataformas que pedem ícone redondo |
+| `svg/lockup-*.svg`, `svg/wordmark-*.svg`, `svg/avatar-eg-*.svg` | Vetores (texto em curvas) dos PNGs de mesmo nome abaixo | Impressão, ampliação, edição; os PNGs saem destes SVGs |
 | `png/favicon-16.png` / `-32.png` | Tile raster pequeno | Aba do navegador (fallback PNG) |
 | `png/favicon-48.png` / `-64.png` | Tile raster médio | Atalhos, bookmarks, Windows |
 | `png/favicon-180.png` | Tile 180×180, fundo quadrado cheio (o iOS arredonda) | **→ apple-touch-icon.png** |
