@@ -283,6 +283,8 @@ body.has-devbar.no-devbar #to-top{bottom:calc(18px + env(safe-area-inset-bottom,
   #to-top{transition:opacity .25s ease, transform .25s ease, visibility .25s;}
 }
 @media print{#to-top{display:none !important;}}
+/* assinatura da marca: nunca em caixa alta (PLATAFORMA.md §5) */
+.colophon p.sig{font-family:"Space Grotesk",sans-serif;font-size:13px;font-weight:500;letter-spacing:-.005em;text-transform:none;color:var(--ink);}
 .colophon a,.colophon button{color:inherit;cursor:pointer;}
 .colophon button{background:none;border:0;padding:0;font:inherit;letter-spacing:inherit;text-transform:inherit;}
 @media (hover:hover){.colophon a:hover,.colophon button:hover{color:var(--red);}}

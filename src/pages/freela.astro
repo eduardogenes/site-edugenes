@@ -27,6 +27,10 @@ const faq = [
     q: 'O site fica meu?',
     a: 'Fica. O domínio é registrado no seu nome e o site e o conteúdo são seus. Se um dia quiser seguir com outra pessoa, leva tudo — sem aluguel de plataforma e sem ficar refém de ninguém.',
   },
+  {
+    q: 'Você entende de hotel e pousada?',
+    a: 'Por dentro. Antes de programar em tempo integral, trabalhei quase dois anos na gestão de receitas de uma rede de hotéis: diária, ocupação, temporada. Mantive o site da rede e fiz a ferramenta de orçamento de hospedagem da equipe. Então a gente não perde tempo com o básico: você fala de diária e ocupação, eu entendo.',
+  },
 ];
 
 const faqSchema = {
@@ -74,7 +78,8 @@ const SVC: Servico[] = [
     ti: 'Sistema sob medida', ty: 'a planilha vira sistema', yr: 'sob escopo',
     desc: 'Orçamentos, agendamentos, controle de pedidos, dashboards: aquele processo que hoje vive em planilha e papel vira um sistema com login, feito pro seu fluxo.',
     deliv: ['Levantamento do seu processo antes de codar', 'Sistema web com login e níveis de acesso', 'Treinamento da equipe incluído', 'Evolui por etapas — começa pequeno, cresce com o uso'],
-    meta: 'Prazo e investimento: <b>definidos na proposta</b>, por escopo'
+    meta: 'Prazo e investimento: <b>definidos na proposta</b>, por escopo',
+    proof: 'já fiz isso por dentro de um hotel: <a href="https://orcamento-nano.vercel.app" target="_blank" rel="noopener">o orçamento de diárias virou ferramenta ↗</a>'
   },
   {
     ti: 'Manutenção & melhorias', ty: 'seu site já existe, mas parou no tempo', yr: 'contínuo',
@@ -243,7 +248,7 @@ const serviceSchema = {
       <li>
         <a href="#anexo-faq"
           ><span class="no">A</span><span>Perguntas frequentes</span><span class="leader"></span><span class="pg"
-            >5 perguntas</span
+            >6 perguntas</span
           ></a
         >
       </li>
@@ -405,6 +410,20 @@ const serviceSchema = {
         <div class="lm">→ em produção</div>
       </div>
       <div class="lrow">
+        <div class="lw">Hotelaria</div>
+        <div>
+          <h3>Orçamento de hospedagem</h3>
+          <div class="org">Nano Hotéis / Moriá Eco Lodge — ferramenta interna</div>
+          <p>Trabalhei quase dois anos na gestão de receitas de uma rede de hotéis: diária, ocupação, temporada. Fiz a ferramenta interna que calcula as diárias dos orçamentos de hospedagem. Conheço hotel por dentro.</p>
+          <p class="proof-line">
+            <a href="https://orcamento-nano.vercel.app" target="_blank" rel="noopener"
+              >orcamento-nano.vercel.app ↗</a
+            > — abre aí e confere.
+          </p>
+        </div>
+        <div class="lm">→ feito de dentro</div>
+      </div>
+      <div class="lrow">
         <div class="lw">Dia a dia</div>
         <div>
           <h3>Plataforma de ensino multitenant</h3>
@@ -489,8 +508,9 @@ const serviceSchema = {
   <!-- ================= COLOFÃO ================= -->
   <footer class="colophon sheet" data-screen-label="Colofão Freela">
     <div class="in">
+      <p class="sig">Código com DNA de quem usa.</p>
       <p>
-        Eduardo Genes · desenvolvedor web · Fortaleza, Brasil · este site também é trabalho meu — feito à mão,
+        Eduardo Genes · desenvolvedor full stack · Fortaleza, Brasil · este site também é trabalho meu, feito à mão,
         sem template
       </p>
       <p class="metrics-note">métricas anônimas e sem cookies (Umami) — nenhum dado pessoal é coletado</p>
