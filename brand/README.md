@@ -25,6 +25,7 @@ public/
   apple-touch-icon.png     ← renomear de png/favicon-180.png
   icon-192.png             ← png/favicon-192.png
   icon-512.png             ← png/favicon-512.png
+  icon-512-maskable.png    ← png/favicon-512-maskable.png (Android/PWA)
   site.webmanifest         ← criar (ver §3)
 src/assets/brand/          ← todo o resto (símbolo SVGs, lockups, wordmark)
 ```
@@ -56,7 +57,8 @@ Demais assets em `public/brand/` ou importados de `src/assets/brand/`.
   "short_name": "edugenes",
   "icons": [
     { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" }
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/icon-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ],
   "theme_color": "#1E1A14",
   "background_color": "#FAF8F5",
@@ -152,8 +154,9 @@ Em fundo escuro: trocar `--brand-tinta` → `--brand-dark-paper` no texto e usar
 | `svg/favicon-circulo-escuro.svg` | Barras em círculo tinta | Plataformas que pedem ícone redondo |
 | `png/favicon-16.png` / `-32.png` | Tile raster pequeno | Aba do navegador (fallback PNG) |
 | `png/favicon-48.png` / `-64.png` | Tile raster médio | Atalhos, bookmarks, Windows |
-| `png/favicon-180.png` | Tile 180×180 | **→ apple-touch-icon.png** |
+| `png/favicon-180.png` | Tile 180×180, fundo quadrado cheio (o iOS arredonda) | **→ apple-touch-icon.png** |
 | `png/favicon-192.png` / `-512.png` | Tile 192/512 | PWA / Android (manifest) |
+| `png/favicon-512-maskable.png` | Fundo cheio, símbolo na zona segura | **→ icon-512-maskable.png** (manifest, `purpose: maskable`) |
 | `png/avatar-eg-tinta.png` | eg▍ sobre fundo tinta, cursor café | **Avatar padrão** — GitHub, LinkedIn, redes |
 | `png/avatar-eg-claro.png` | eg▍ sobre fundo claro, cursor café profundo | Plataformas de fundo escuro (avatar claro destaca) |
 | `png/avatar-eg-cafe.png` | eg▍ sobre fundo café, cursor café profundo | Alternativo vibrante — usar com moderação |
