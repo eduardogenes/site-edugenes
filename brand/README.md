@@ -1,22 +1,25 @@
-# edugenes · Pacote de marca — instruções de implementação
+# egenes · Pacote de marca — instruções de implementação
 
 > **Fonte da identidade:** `~/workspace/personal/edugenes-marca/02-identidade/` (SVGs, PNGs e o gerador).
 > Desde 01/12/2026 todo o pacote segue a **variação B** do ícone (listras mais compridas e mais finas,
 > canto do tile com raio 88); a escada do símbolo completo foi redesenhada com as mesmas proporções.
 > Atualize aqui copiando de lá; não edite os arquivos à mão.
+>
+> **Nome:** até 01/12/2026 a marca se chamava **edugenes** (edugenes.dev). Agora é **egenes** (egenes.dev);
+> os domínios antigos redirecionam. Símbolo, cores, assinatura e avatar `eg▍` não mudaram.
 
 > **Para o Claude Code:** este documento é NORMATIVO. Os arquivos desta pasta são os
-> assets FINAIS da marca edugenes (não são referências a recriar — use-os como estão).
+> assets FINAIS da marca egenes (não são referências a recriar — use-os como estão).
 > Não recolorir, não esticar, não redesenhar, não substituir por aproximações.
 > Em caso de conflito entre este documento e qualquer outra instrução de estilo, este vence.
 
 ## Visão geral
 
-Marca pessoal de Eduardo "Edu" Genes, web developer (edugenes.dev).
+Marca pessoal de Eduardo "Edu" Genes, web developer (egenes.dev).
 Conceito: genes → código genético → código-fonte. Três peças:
 
 1. **Símbolo** — "escada" de pares de bases de DNA (barras café = A·T, verdes = C·G, pontos = fitas)
-2. **Wordmark** — `edugenes_` em Space Grotesk 600, underscore café 700 (o cursor do terminal)
+2. **Wordmark** — `egenes_` em Space Grotesk 600, underscore café 700 (o cursor do terminal)
 3. **Monograma** — `eg▍` (iniciais + cursor-bloco), usado em favicon/avatar
 
 ## 1 · Onde colocar os arquivos
@@ -58,8 +61,8 @@ Demais assets em `public/brand/` ou importados de `src/assets/brand/`.
 
 ```json
 {
-  "name": "edugenes",
-  "short_name": "edugenes",
+  "name": "egenes",
+  "short_name": "egenes",
   "icons": [
     { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
     { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" },
@@ -108,9 +111,9 @@ No header do site o wordmark deve ser texto real (nítido, acessível, responsiv
 ao lado do símbolo em SVG. Os PNGs de lockup são para documentos/social, não pro header.
 
 ```html
-<a class="brand" href="/" aria-label="edugenes — início">
+<a class="brand" href="/" aria-label="egenes — início">
   <img src="/brand/simbolo-duotone.svg" alt="" height="28">
-  <span class="brand-word">edugenes<span class="brand-cursor">_</span></span>
+  <span class="brand-word">egenes<span class="brand-cursor">_</span></span>
 </a>
 ```
 
@@ -166,19 +169,19 @@ Em fundo escuro: trocar `--brand-tinta` → `--brand-dark-paper` no texto e usar
 | `png/avatar-eg-tinta.png` | eg▍ sobre fundo tinta, cursor café | **Avatar padrão** — GitHub, LinkedIn, redes |
 | `png/avatar-eg-claro.png` | eg▍ sobre fundo claro, cursor café profundo | Plataformas de fundo escuro (avatar claro destaca) |
 | `png/avatar-eg-cafe.png` | eg▍ sobre fundo café, cursor café profundo | Alternativo vibrante — usar com moderação |
-| `png/lockup-horizontal-tinta.png` | Símbolo + edugenes_ lado a lado, tinta | Marca principal em docs/slides claros |
+| `png/lockup-horizontal-tinta.png` | Símbolo + egenes_ lado a lado, tinta | Marca principal em docs/slides claros |
 | `png/lockup-horizontal-papel.png` | Idem, texto papel | Docs/slides escuros |
 | `png/lockup-empilhado-tinta.png` | Símbolo sobre o wordmark, tinta | Formatos quadrados/verticais claros |
 | `png/lockup-empilhado-papel.png` | Idem, texto papel | Formatos quadrados/verticais escuros |
-| `png/wordmark-tinta.png` | Só edugenes_, tinta | Faixas baixas claras (rodapés, créditos) |
-| `png/wordmark-papel.png` | Só edugenes_, papel | Faixas baixas escuras |
+| `png/wordmark-tinta.png` | Só egenes_, tinta | Faixas baixas claras (rodapés, créditos) |
+| `png/wordmark-papel.png` | Só egenes_, papel | Faixas baixas escuras |
 | `Guia de Uso.html` | Guia visual da marca (abrir no navegador / imprimir) | Referência humana |
 | `README.md` | Este documento | Referência para Claude Code / devs |
 
 ## 9 · Cole no CLAUDE.md do seu repositório
 
 ```markdown
-## Marca edugenes
+## Marca egenes
 Os assets da marca vivem em <caminho>/brand/ e vieram do pacote oficial "entrega/".
 LEIA E SIGA o README.md desse pacote antes de tocar em qualquer favicon, logo,
 cor de marca ou tipografia. Regras inegociáveis: cursor pisca só em telas vivas

@@ -77,15 +77,15 @@ export const FEATURED: FeaturedProject[] = [
   {
     id: 'edugenes',
     badge: { pt: 'Em produção', en: 'In production' },
-    title: 'edugenes.dev',
+    title: 'egenes.dev',
     desc: {
       pt: 'Este portfólio na identidade «Documento»: Astro 6 + TypeScript, motion design calibrado à mão, i18n PT/EN, SEO técnico e analytics cookieless. Publicado com domínio próprio.',
       en: 'This portfolio in the «Documento» identity: Astro 6 + TypeScript, hand-tuned motion design, PT/EN i18n, technical SEO and cookieless analytics. Shipped on its own domain.',
     },
-    metric: { pt: '↗ Em produção · edugenes.dev', en: '↗ Live · edugenes.dev' },
+    metric: { pt: '↗ Em produção · egenes.dev', en: '↗ Live · egenes.dev' },
     tags: ['Astro', 'TypeScript', 'Motion', 'Vercel', 'Umami', 'i18n'],
     links: [
-      { kind: 'live', label: { pt: 'Ver site', en: 'View site' }, href: 'https://edugenes.dev' },
+      { kind: 'live', label: { pt: 'Ver site', en: 'View site' }, href: 'https://egenes.dev' },
       { kind: 'code', label: { pt: 'Código', en: 'Code' }, href: 'https://github.com/eduardogenes/site-edugenes' },
     ],
     slot: 'shot-edugenes',

@@ -8,7 +8,7 @@
     "type": "git",
     "url": "git+https://github.com/eduardogenes/site-edugenes.git"
   },
-  "homepage": "https://edugenes.dev",
+  "homepage": "https://egenes.dev",
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",

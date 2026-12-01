@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-## Marca edugenes
+## Marca egenes
 Os assets da marca vivem em brand/ (raiz do repo) e vieram do pacote oficial "entrega/".
 LEIA E SIGA o README.md desse pacote antes de tocar em qualquer favicon, logo,
 cor de marca ou tipografia. Regras inegociáveis: cursor pisca só em telas vivas
