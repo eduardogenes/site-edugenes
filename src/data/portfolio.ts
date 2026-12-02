@@ -40,6 +40,7 @@ export const FEATURED: FeaturedProject[] = [
       { kind: 'private' },
     ],
     slot: 'shot-llm',
+    shot: false, // sem print ainda: usa o placeholder direto (evita o 404)
     placeholderText: { pt: 'Print da plataforma', en: 'Platform screenshot' },
   },
   {
@@ -72,6 +73,7 @@ export const FEATURED: FeaturedProject[] = [
       { kind: 'note', label: { pt: 'Produto em construção', en: 'Product in the works' }, href: '#contato' },
     ],
     slot: 'shot-mulheres',
+    shot: false, // sem print ainda: usa o placeholder direto (evita o 404)
     placeholderText: { pt: 'Mockup do app', en: 'App mockup' },
   },
   {
@@ -89,6 +91,7 @@ export const FEATURED: FeaturedProject[] = [
       { kind: 'code', label: { pt: 'Código', en: 'Code' }, href: 'https://github.com/eduardogenes/site-edugenes' },
     ],
     slot: 'shot-edugenes',
+    shot: false, // sem print ainda: usa o placeholder direto (evita o 404)
   },
 ];
 

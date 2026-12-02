@@ -102,6 +102,7 @@
           return { kind: l.kind, href: l.href };
         }),
         slot: p.slot,
+        shot: p.shot,
         nda: p.id === 'llm'
       };
     });
@@ -139,7 +140,7 @@
           '<span class="pm">+</span>' +
         '</button>' +
         '<div class="wbody"><div class="wbody-in">' +
-          '<img class="wshot" id="' + p.slot + '" src="assets/projetos/' + p.slot + '.png" alt="Print do projeto: ' + p.title + '" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=\'assets/projetos/_placeholder.svg\'">' +
+          '<img class="wshot" id="' + p.slot + '" src="assets/projetos/' + (p.shot === false ? '_placeholder.svg' : p.slot + '.png') + '" alt="Print do projeto: ' + p.title + '" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=\'assets/projetos/_placeholder.svg\'">' +
           '<div>' +
             '<p class="wdesc">' + p.desc + '</p>' +
             '<p class="wstack">' + p.tags.join(' · ') + '</p>' +

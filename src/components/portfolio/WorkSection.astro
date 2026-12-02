@@ -12,6 +12,7 @@ const entries = [
     tags: p.tags,
     links: p.links,
     slot: p.slot,
+    src: p.shot === false ? '/assets/projetos/_placeholder.svg' : `/assets/projetos/${p.slot}.png`,
     nda: p.id === 'llm',
   })),
   ...SECONDARY.map((p, i) => ({
@@ -21,6 +22,7 @@ const entries = [
     tags: p.tags,
     links: p.links,
     slot: i === 0 ? 'shot-hat' : 'shot-orc',
+    src: `/assets/projetos/${i === 0 ? 'shot-hat' : 'shot-orc'}.png`,
     nda: false,
   })),
 ];
@@ -50,7 +52,7 @@ const hasWlinks = (links: typeof entries[0]['links']) =>
               <img
                 class="wshot"
                 id={p.slot}
-                src={`/assets/projetos/${p.slot}.png`}
+                src={p.src}
                 alt={`Print do projeto: ${p.title}`}
                 loading="lazy"
                 decoding="async"

@@ -19,6 +19,8 @@ interface FeaturedProject {
   tags: string[];
   links: ProjectLink[];
   slot: string;
+  /** false = ainda sem print em public/assets/projetos: mostra o placeholder */
+  shot?: false;
   placeholderText?: Localized;
 }
 
