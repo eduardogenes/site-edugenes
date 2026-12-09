@@ -1,0 +1,97 @@
+---
+/* /en/cv: corpo copiado literalmente de edugenes-marca/03-aplicacoes/cv/cv-en.html
+   (rev. 09/12/2026). Única troca: o e-mail (edu@egenes.dev → Gmail, enquanto o
+   envio pelo domínio não está configurado) e os data-umami-event dos links. */
+import Cv from '../../layouts/Cv.astro';
+---
+
+<Cv
+  lang="en"
+  title="Resume — Eduardo Genes"
+  description="Resume of Eduardo Genes, full stack developer · front-end and UX. Angular, React, TypeScript, Node. Fortaleza, Brazil."
+  altHref="/cv"
+  altLang="pt-BR"
+  altPre="versão em "
+  altLabel="português"
+  backLabel="← portfolio"
+  printLabel="print"
+  printMore=" / save PDF"
+>
+<main class="folha" data-screen-label="CV">
+
+  <header class="topo">
+    <div>
+      <h1>Eduardo Genes</h1>
+      <p class="titulo">Full stack developer · front-end &amp; UX</p>
+    </div>
+    <svg class="simbolo" viewBox="0 0 102 96" aria-hidden="true"><circle cx="6" cy="6" r="6" fill="#1E1A14"/><circle cx="96" cy="6" r="6" fill="#1E1A14"/><rect x="22" y="0" width="58" height="12" rx="6" fill="#E38D3D"/><circle cx="6" cy="34" r="6" fill="#1E1A14"/><circle cx="96" cy="34" r="6" fill="#1E1A14"/><rect x="42" y="28" width="38" height="12" rx="6" fill="#51B67A"/><circle cx="6" cy="62" r="6" fill="#1E1A14"/><circle cx="96" cy="62" r="6" fill="#1E1A14"/><rect x="22" y="56" width="38" height="12" rx="6" fill="#51B67A"/><circle cx="6" cy="90" r="6" fill="#1E1A14"/><circle cx="96" cy="90" r="6" fill="#1E1A14"/><rect x="22" y="84" width="58" height="12" rx="6" fill="#E38D3D"/></svg>
+  </header>
+  <p class="contato">
+    <span>Fortaleza, Brazil · remote, hybrid or on-site · open to relocation</span>
+    <span><a href="mailto:eduardogenes95@gmail.com" data-umami-event="email_click" data-umami-event-placement="cv">eduardogenes95@gmail.com</a></span>
+    <span><a href="tel:+5585981097155" data-umami-event="phone_click">+55 85 98109-7155</a></span>
+    <span><a href="/">egenes.dev</a></span>
+    <span><a href="https://linkedin.com/in/eduardogenes" target="_blank" rel="noopener" data-umami-event="social_click" data-umami-event-network="linkedin">linkedin.com/in/eduardogenes</a></span>
+    <span><a href="https://github.com/eduardogenes" target="_blank" rel="noopener" data-umami-event="social_click" data-umami-event-network="github">github.com/eduardogenes</a></span>
+  </p>
+
+  <h2>Summary</h2>
+  <p class="resumo">
+    Full stack developer with a front-end focus: Angular and React with TypeScript on the front end, Node.js and
+    PostgreSQL on the back end. At IMTS Group, I take whole modules from requirements to production, including
+    migrations, tests and hands-on work with the people who use them. As a freelancer, I ship client systems by
+    directing coding agents (Claude Code, Codex) while owning architecture, code review, testing and deployment.
+  </p>
+
+  <h2>Experience</h2>
+
+  <section class="exp">
+    <div class="cab"><h3>Full Stack Developer (Trainee) <span class="org">· IMTS Group</span></h3><span class="quando">Aug 2025 – Present</span></div>
+    <p class="contexto">Software company. Internal ERP: 5th of ~28 contributors; 82 migrations, 148 Jest tests, 40+ merged PRs.</p>
+    <ul>
+      <li><b>Built most of the Travel module</b> of the internal ERP (140 of ~230 commits; Angular 17, Node.js, PostgreSQL), live since Oct 2026: requests, quotes, approvals, payments and expense reports with AI receipt reading. Triaged QA findings, ran the delivery meeting and worked out business rules with Finance.</li>
+      <li><b>Top contributor to the student hub of Método TRON</b> (white-label LMS with 13 client instances; Angular 20, PrimeNG, Tailwind), with 36% of commits: auth, media player, quizzes, forum, design system and per-tenant animated Rive login. Now redesigning the hub, with contrast tokens derived from each brand color.</li>
+      <li><b>Rewards:</b> co-designed the data model (proposed per-category coin multipliers and item recalculation) and built the front end, redemption service, migrations and a QR-code point of sale.</li>
+      <li><b>Built the app shell</b> (dock, launchpad, header and tabs with persisted state) and evolved the shared UI layer: base classes inherited by 198 pages, global styles and providers; used Claude Code to map impact and roll out the pattern.</li>
+      <li><b>Knowledge Base:</b> record-level permissions enforced before retrieval, semantic search with embeddings and pgvector, LLM reranking with text fallback, versioning and documentation assistants.</li>
+      <li><b>FIVØ digital menu</b> (live; Angular 18, 3D/AR): cut menu PDFs from 25 MB to 3–4 MB and built loyalty sign-up via WhatsApp with a member card and QR code, already used by customers.</li>
+    </ul>
+  </section>
+
+  <section class="exp">
+    <div class="cab"><h3>Web Developer <span class="org">· Freelance (egenes)</span></h3><span class="quando">Mar 2026 – Present</span></div>
+    <ul>
+      <li><b>W.VIANA Arquitetura</b> (live): solo build of the website and admin panel in Next.js and Supabase, with role-based Google sign-in, diff-based audit log, publishing without redeploys, rate-limited lead capture and automated weekly backups.</li>
+      <li><b>Mulheres Antes de Tudo</b> (subscription community PWA; Next.js, Supabase with RLS and MFA, Docker on a VPS): set the architecture and security model in 61 ADRs and directed coding agents through implementation, reviewing all 117 PRs. CI runs Playwright on Chromium and WebKit, RLS security tests and backup-restore checks. k6 load test: 100 concurrent users, 0 errors; p95 from 1.42 s to 0.66 s.</li>
+    </ul>
+  </section>
+
+  <section class="exp">
+    <div class="cab"><h3>Programming Instructor <span class="org">· CodeLab Social</span></h3><span class="quando">2026 – Present</span></div>
+    <ul>
+      <li>Teach in-person front-end and Node.js/Express classes to 7 beginners; plan the course and build slides and challenges.</li>
+    </ul>
+  </section>
+
+  <p class="antes"><b>Earlier career:</b> Revenue Management Analyst at Nano Hotéis (Mar 2023 – Nov 2024), where I built my first production tool, a lodging quote calculator; Fiscal Coordinator at the Ceará State Government (Feb 2020 – Jan 2023).</p>
+
+  <h2>Projects</h2>
+  <ul>
+    <li><b>Lastro</b> (offline PWA for training and nutrition logs; Preact, Supabase): custom MCP server with OAuth that connects the app to AI assistants, in-browser pose estimation with MediaPipe, and an agent pipeline where Codex implements and Claude reviews.</li>
+    <li><b>Observability stack for my projects:</b> Better Stack, Sentry, Grafana Cloud with OpenTelemetry and Playwright smoke tests every 15 min, with SLOs, error budgets and a runbook.</li>
+  </ul>
+
+  <h2>Skills</h2>
+  <dl class="comp">
+    <dt>Front end</dt><dd>Angular 17–20 (Signals, RxJS), React, Next.js, TypeScript, Nx, PrimeNG, Tailwind, SCSS, PWA, accessibility</dd>
+    <dt>Back end &amp; data</dt><dd>Node.js, Express, REST APIs, TypeORM, Drizzle, Zod, PostgreSQL, pgvector, Supabase (RLS), migrations</dd>
+    <dt>Quality &amp; delivery</dt><dd>Jest, Playwright (E2E), k6, CI/CD with GitHub Actions, code review, Docker, VPS, Vercel, Cloudflare, Sentry</dd>
+    <dt>AI</dt><dd>Claude Code, Codex, agent-driven development with review, Agent Skills, MCP, embeddings, LLMs in product</dd>
+  </dl>
+
+  <h2>Education</h2>
+  <p class="form"><b>Undergraduate degree (Tecnólogo) in Systems Analysis and Development</b> · Estácio de Sá University · 2026 · GPA 9.63/10<br><b>Languages:</b> English (C1) · Portuguese (native)<br><b>Courses:</b> AWS re/Start · Cloud Practitioner (Escola da Nuvem), curso.dev, DevOps (Atlântico Avanti), Full-Stack (Infinity School)</p>
+
+  <footer class="rodape"><span>Projects and details: egenes.dev</span><span>Code with the DNA of its users.</span></footer>
+</main>
+</Cv>

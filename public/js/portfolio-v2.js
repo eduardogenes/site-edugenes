@@ -78,9 +78,9 @@
 
   /* ---------- work index ---------- */
   function workEntries() {
-    var sec = window.SECONDARY.map(function (p, i) {
+    var sec = window.SECONDARY.map(function (p) {
       return {
-        id: i === 0 ? 'hat' : 'orc',
+        id: p.id,
         title: loc(p.title),
         desc: loc(p.desc),
         tags: p.tags,
@@ -88,7 +88,7 @@
           if (l.kind === 'private') return { kind: 'private' };
           return { kind: l.kind, href: l.href };
         }),
-        slot: i === 0 ? 'shot-hat' : 'shot-orc'
+        slot: p.slot
       };
     });
     var feat = window.FEATURED.map(function (p) {
@@ -103,7 +103,7 @@
         }),
         slot: p.slot,
         shot: p.shot,
-        nda: p.id === 'llm'
+        note: p.note
       };
     });
     return feat.concat(sec);
@@ -145,7 +145,7 @@
             '<p class="wdesc">' + p.desc + '</p>' +
             '<p class="wstack">' + p.tags.join(' · ') + '</p>' +
             (links ? '<div class="wlinks">' + links + '</div>' : '') +
-            (p.nda ? '<p class="wnote">' + t('w.nda') + '</p>' : '') +
+            (p.note ? '<p class="wnote">' + t('w.' + p.note) + '</p>' : '') +
           '</div>' +
         '</div></div>';
       bindRow(row);
@@ -193,6 +193,8 @@
     document.getElementById('lang-en').classList.toggle('on', lang === 'en');
     document.getElementById('lang-pt').setAttribute('aria-pressed', String(lang === 'pt'));
     document.getElementById('lang-en').setAttribute('aria-pressed', String(lang === 'en'));
+    var cvl = document.getElementById('cv-link');
+    if (cvl) cvl.setAttribute('href', lang === 'en' ? '/en/cv' : '/cv');
     renderWork(); renderLedger(); renderCreds(); renderAbout(); tick();
   }
 

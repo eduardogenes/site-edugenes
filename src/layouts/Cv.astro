@@ -1,0 +1,164 @@
+---
+/* Moldura das páginas /cv e /en/cv. O corpo (a folha) é cópia literal de
+   edugenes-marca/03-aplicacoes/cv/cv-{pt,en}.html, com o e-mail trocado pelo
+   Gmail; o CSS é o cv.css de lá (fontes em /fonts/), mais o que só a página
+   precisa: barra fixa, ajuste de tela estreita e noindex. Quem mexer no CV
+   edita os arquivos de lá e copia para cá. Sempre claro, também fora da folha;
+   imprime em 1 página A4. */
+import Analytics from '../components/Analytics.astro';
+
+interface Props {
+  lang: 'pt-BR' | 'en';
+  title: string;
+  description: string;
+  altHref: string;
+  altLabel: string;
+  altLang: string;
+  backLabel: string;
+  printLabel: string;
+  /** parte do rótulo que some em tela estreita (a barra cabe numa linha em 375 px) */
+  altPre?: string;
+  altMore?: string;
+  printMore: string;
+}
+const { lang, title, description, altHref, altLabel, altLang, backLabel, printLabel, altPre = '', altMore = '', printMore } = Astro.props;
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content="noindex" />
+    <link rel="alternate" hreflang={altLang} href={altHref} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content="#f3f1ec" />
+    <meta name="color-scheme" content="light" />
+    <link rel="preload" href="/fonts/archivo-normal-400-900-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <Analytics />
+    <style is:inline>
+      /* ---- cv.css (03-aplicacoes/cv), com url(fonts/...) → url(/fonts/...) ---- */
+      @font-face{font-family:'Archivo';src:url(/fonts/archivo-normal-400-900-latin.woff2) format('woff2');font-weight:400 900;font-stretch:62% 125%;font-style:normal;}
+      @font-face{font-family:'Archivo';src:url(/fonts/archivo-normal-400-900-latin-ext.woff2) format('woff2');font-weight:400 900;font-stretch:62% 125%;font-style:normal;unicode-range:U+0100-024F,U+1E00-1EFF;}
+      @font-face{font-family:'Archivo';src:url(/fonts/archivo-italic-400-900-latin.woff2) format('woff2');font-weight:400 900;font-style:italic;}
+      @font-face{font-family:'Newsreader';src:url(/fonts/newsreader-normal-400-600-latin.woff2) format('woff2');font-weight:400 600;}
+      @font-face{font-family:'Newsreader';src:url(/fonts/newsreader-normal-400-600-latin-ext.woff2) format('woff2');font-weight:400 600;unicode-range:U+0100-024F,U+1E00-1EFF;}
+      @font-face{font-family:'JetBrains Mono';src:url(/fonts/jetbrainsmono-normal-400-latin.woff2) format('woff2');font-weight:400;}
+
+      :root{
+        color-scheme: light;
+        --papel:#ffffff; --tinta:#1E1A14; --tinta-2:#4a453b; --tinta-3:#6b665b;
+        --cafe:#E38D3D; --cafe-texto:#9a5412; --verde:#51B67A; --linha:#d9d4c8;
+        --f:'Archivo',system-ui,sans-serif; --f-serif:'Newsreader',Georgia,serif;
+        --f-mono:'JetBrains Mono',ui-monospace,Menlo,monospace;
+      }
+      *{box-sizing:border-box;margin:0;padding:0;}
+      html,body{background:#f3f1ec;}
+      body{font-family:var(--f);color:var(--tinta);font-size:9pt;line-height:1.37;-webkit-font-smoothing:antialiased;}
+      a{color:inherit;text-decoration:none;}
+
+      .folha{width:210mm;min-height:297mm;margin:10mm auto;background:var(--papel);padding:9.5mm 13mm 5.5mm;box-shadow:0 10px 40px -18px rgba(30,26,20,.35);}
+
+      .topo{display:flex;justify-content:space-between;align-items:flex-end;gap:8mm;padding-bottom:2.6mm;border-bottom:2.2pt solid var(--tinta);}
+      h1{font-weight:850;font-stretch:112%;font-size:25pt;letter-spacing:-.01em;line-height:.95;text-transform:uppercase;}
+      .titulo{font-family:var(--f-serif);font-style:italic;font-size:12pt;color:var(--tinta-2);margin-top:1.4mm;}
+      .simbolo{width:11mm;height:auto;flex:none;margin-bottom:1mm;}
+      .contato{display:flex;flex-wrap:wrap;gap:.6mm 4.2mm;font-family:var(--f-mono);font-size:7.6pt;color:var(--tinta-2);padding:2mm 0 2.4mm;border-bottom:.6pt solid var(--linha);}
+      .contato span{white-space:nowrap;}
+
+      h2{font-weight:800;font-stretch:115%;font-size:8.2pt;letter-spacing:.05em;text-transform:uppercase;margin:3.1mm 0 1.2mm;display:flex;align-items:center;gap:2.4mm;}
+      h2::before{content:"";width:5mm;height:2pt;border-radius:1pt;background:var(--cafe);}
+      .resumo{font-family:var(--f-serif);font-size:9.9pt;line-height:1.4;color:var(--tinta);}
+
+      .exp{margin-top:2.2mm;}
+      .exp + .exp{margin-top:2.4mm;}
+      .cab{display:flex;justify-content:space-between;align-items:baseline;gap:4mm;}
+      .cab h3{font-size:9.9pt;font-weight:750;}
+      .cab h3 .org{font-weight:500;color:var(--tinta-2);}
+      .quando{font-family:var(--f-mono);font-size:7.6pt;color:var(--tinta-3);white-space:nowrap;}
+      .contexto{font-size:8.5pt;color:var(--tinta-3);margin:.3mm 0 .8mm;}
+      ul{list-style:none;}
+      li{position:relative;padding-left:3.4mm;margin-top:.6mm;}
+      li::before{content:"";position:absolute;left:.4mm;top:.62em;width:1.3mm;height:1.3mm;border-radius:50%;background:var(--verde);}
+      li b{font-weight:700;}
+
+      .antes{font-size:8.6pt;color:var(--tinta-2);margin-top:2.2mm;}
+      .comp{display:grid;grid-template-columns:auto 1fr;gap:.6mm 3mm;font-size:8.6pt;}
+      .comp dt{font-weight:700;white-space:nowrap;}
+      .comp dd{color:var(--tinta-2);}
+      .form{font-size:8.6pt;}
+      .form b{font-weight:700;}
+
+      .rodape{margin-top:2.6mm;padding-top:1.6mm;border-top:.6pt solid var(--linha);display:flex;justify-content:space-between;font-family:var(--f-mono);font-size:7pt;color:var(--tinta-3);}
+
+      @page{size:A4;margin:0;}
+      @media print{
+        html,body{background:#fff;}
+        .folha{margin:0;box-shadow:none;width:auto;min-height:0;}
+        .exp,li{break-inside:avoid;}
+        h2{break-after:avoid;}
+      }
+
+      /* ---- só da página (não está no cv.css) ---- */
+      .folha{margin-bottom:24mm;} /* espaço para a barra fixa não cobrir o rodapé */
+      @media (hover:hover){.folha a:hover{color:var(--cafe-texto);}}
+      :focus-visible{outline:2px solid var(--cafe-texto);outline-offset:2px;}
+
+      .barra{position:fixed;right:18px;bottom:18px;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;font-family:var(--f-mono);font-size:12px;}
+      .barra a,.barra button{font:inherit;letter-spacing:.02em;padding:10px 14px;border:1.5px solid var(--tinta);background:var(--papel);color:var(--tinta);cursor:pointer;line-height:1.2;}
+      .barra button{background:var(--cafe-texto);border-color:var(--cafe-texto);color:#fff;}
+      @media (hover:hover){
+        .barra a:hover{background:#f3f1ec;}
+        .barra button:hover{background:#7d430d;border-color:#7d430d;}
+      }
+
+      /* tela estreita: a folha deixa de ter 210 mm e o texto cresce um pouco */
+      @media screen and (max-width:820px){
+        .folha{width:auto;min-height:0;margin:0 0 0;padding:22px 18px 110px;box-shadow:none;}
+        body{font-size:10.5pt;}
+        h1{font-size:24pt;}
+        .titulo{font-size:12.5pt;}
+        .simbolo{width:34px;}
+        .topo{gap:16px;}
+        .contato{font-size:9pt;gap:4px 14px;padding:10px 0 12px;}
+        .contato span{white-space:normal;overflow-wrap:anywhere;}
+        h2{font-size:9.5pt;margin:20px 0 8px;}
+        .resumo{font-size:11.5pt;}
+        .cab{flex-wrap:wrap;gap:2px 10px;}
+        .cab h3{font-size:11pt;}
+        .quando{font-size:9pt;}
+        .contexto,.antes,.comp,.form{font-size:10pt;}
+        li{padding-left:14px;margin-top:6px;}
+        li::before{width:5px;height:5px;left:2px;}
+        .comp{grid-template-columns:1fr;gap:2px;}
+        .comp dd{margin-bottom:8px;}
+        .rodape{flex-direction:column;gap:4px;font-size:8.5pt;margin-top:18px;padding-top:10px;}
+        .barra{left:12px;right:12px;bottom:12px;justify-content:space-between;flex-wrap:nowrap;gap:6px;}
+        .barra a,.barra button{padding:10px 12px;white-space:nowrap;}
+        .barra .lg{display:none;}
+      }
+      @media (pointer:coarse){
+        .contato a{position:relative;}
+        .contato a::after{content:"";position:absolute;inset:-8px -4px;}
+      }
+      @media print{
+        .barra{display:none;}
+        .folha{margin:0;}
+      }
+    </style>
+  </head>
+  <body>
+    <slot />
+    <nav class="barra" aria-label={lang === 'en' ? 'Page actions' : 'Ações da página'}>
+      <a href="/">{backLabel}</a>
+      <a href={altHref} hreflang={altLang} lang={altLang}><span class="lg">{altPre}</span>{altLabel}<span class="lg">{altMore}</span></a>
+      <button type="button" onclick="window.print()">{printLabel}<span class="lg">{printMore}</span></button>
+    </nav>
+  </body>
+</html>

@@ -13,17 +13,17 @@ const entries = [
     links: p.links,
     slot: p.slot,
     src: p.shot === false ? '/assets/projetos/_placeholder.svg' : `/assets/projetos/${p.slot}.png`,
-    nda: p.id === 'llm',
+    note: p.note,
   })),
-  ...SECONDARY.map((p, i) => ({
-    id: i === 0 ? 'hat' : 'orc',
+  ...SECONDARY.map((p) => ({
+    id: p.id,
     title: pt(p.title),
     desc: pt(p.desc),
     tags: p.tags,
     links: p.links,
-    slot: i === 0 ? 'shot-hat' : 'shot-orc',
-    src: `/assets/projetos/${i === 0 ? 'shot-hat' : 'shot-orc'}.png`,
-    nda: false,
+    slot: p.slot,
+    src: `/assets/projetos/${p.slot}.png`,
+    note: undefined as FeaturedProject['note'],
   })),
 ];
 const linkLabel = { live: t('w.live'), code: t('w.code'), private: t('w.private') };
@@ -78,7 +78,7 @@ const hasWlinks = (links: typeof entries[0]['links']) =>
                       )}
                   </div>
                 )}
-                {p.nda && <p class="wnote">{t('w.nda')}</p>}
+                {p.note && <p class="wnote">{t(`w.${p.note}`)}</p>}
               </div>
             </div>
           </div>

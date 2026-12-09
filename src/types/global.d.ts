@@ -11,13 +11,16 @@ type ProjectLink =
   | { kind: 'private' };
 
 interface FeaturedProject {
-  id: 'wviana' | 'llm' | 'garimpeiro' | 'mulheres' | 'edugenes';
+  id: 'tron' | 'viagens' | 'mulheres' | 'wviana' | 'fivo' | 'lastro' | 'edugenes' | 'garimpeiro';
   badge: Localized;
   title: Localized;
   desc: Localized;
   metric: Localized | null;
   tags: string[];
   links: ProjectLink[];
+  /** nota sob os links: nda = produto comercial, internal = sistema interno,
+      client = projeto de cliente fechado ao público (chaves w.nda/w.internal/w.client) */
+  note?: 'nda' | 'internal' | 'client';
   slot: string;
   /** false = ainda sem print em public/assets/projetos: mostra o placeholder */
   shot?: false;
@@ -25,6 +28,10 @@ interface FeaturedProject {
 }
 
 interface SecondaryProject {
+  /** chave de WMETA (explícita: não depende da posição na lista) */
+  id: string;
+  /** id do print em public/assets/projetos/<slot>.png */
+  slot: string;
   title: Localized;
   desc: Localized;
   tags: string[];

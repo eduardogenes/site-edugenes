@@ -1,256 +1,97 @@
 ---
-/* CV imprimível — auto-contido (CSS próprio inline, print-ready A4, noindex). */
-import Analytics from '../components/Analytics.astro';
+/* /cv: corpo copiado literalmente de edugenes-marca/03-aplicacoes/cv/cv-pt.html
+   (rev. 09/12/2026). Única troca: o e-mail (edu@egenes.dev → Gmail, enquanto o
+   envio pelo domínio não está configurado) e os data-umami-event dos links. */
+import Cv from '../layouts/Cv.astro';
 ---
 
-<!doctype html>
-<html lang="pt-BR">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>CV — Eduardo Genes</title>
-    <meta
-      name="description"
-      content="Currículo de Eduardo Genes, desenvolvedor full stack · front-end e UX. React, Angular, TypeScript, Node. Fortaleza, BR."
-    />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
-    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-    <link rel="manifest" href="/site.webmanifest" />
-    <meta name="theme-color" content="#1E1A14" />
-    <meta name="robots" content="noindex" />
-    <link rel="preload" href="/fonts/archivo-normal-400-900-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="/fonts.css" />
-    <Analytics />
-    <style is:inline>
-      :root{
-        --paper:#eeeee6; --ink:#181611; --ink-2:#5b564a; --red:#c92f12;
-        --f-disp:'Archivo',sans-serif; --f-serif:'Newsreader',serif;
-        --f-mono:ui-monospace,'SF Mono','Cascadia Mono',Menlo,monospace;
-      }
-      *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
-      body{margin:0;background:var(--ink);font-family:var(--f-disp);color:var(--ink);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:clip;}
-      .page{max-width:880px;margin:34px auto;background:var(--paper);padding:54px 58px 44px;box-shadow:0 30px 80px -30px rgba(0,0,0,.55);}
-      a{color:inherit;text-decoration:none;}
-      @media (hover:hover){a:hover{color:var(--red);}}
-      :focus-visible{outline:2.5px solid var(--red);outline-offset:3px;}
+<Cv
+  lang="pt-BR"
+  title="CV — Eduardo Genes"
+  description="Currículo de Eduardo Genes, desenvolvedor full stack · front-end e UX. Angular, React, TypeScript, Node. Fortaleza, BR."
+  altHref="/en/cv"
+  altLang="en"
+  altLabel="English"
+  altMore=" version"
+  backLabel="← portfólio"
+  printLabel="imprimir"
+  printMore=" / salvar PDF"
+>
+<main class="folha" data-screen-label="CV">
 
-      .meta{display:flex;justify-content:space-between;gap:14px;font-family:var(--f-mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2);padding-bottom:12px;border-bottom:3.5px solid var(--ink);flex-wrap:wrap;}
-      h1{font-family:var(--f-disp);font-weight:900;font-stretch:118%;text-transform:uppercase;letter-spacing:-.015em;line-height:.92;font-size:clamp(44px,8vw,72px);margin:26px 0 6px;}
-      .role{font-family:var(--f-serif);font-style:italic;font-size:20px;color:var(--ink-2);margin:0 0 18px;}
-      .role b{color:var(--red);font-weight:500;}
-      .contacts{display:flex;flex-wrap:wrap;gap:6px 22px;font-family:var(--f-mono);font-size:12px;letter-spacing:.03em;border-top:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink);padding:12px 0;margin-bottom:30px;}
-      .contacts span b{color:var(--red);font-weight:500;margin-right:6px;}
-
-      h2{font-family:var(--f-disp);font-weight:800;font-stretch:115%;text-transform:uppercase;font-size:14px;letter-spacing:.16em;margin:30px 0 4px;display:flex;align-items:center;gap:12px;}
-      h2::before{content:"";width:22px;height:3.5px;background:var(--red);}
-      h2 + *{margin-top:12px;}
-      .lead{font-family:var(--f-serif);font-size:16.5px;line-height:1.55;max-width:68ch;margin:12px 0 0;}
-
-      .job{display:grid;grid-template-columns:128px 1fr;gap:18px;padding:14px 0;border-top:1px dotted var(--ink-2);}
-      .job:first-of-type{border-top:0;}
-      .when{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.05em;color:var(--ink-2);padding-top:3px;}
-      .job h3{font-size:16.5px;font-weight:700;margin:0;}
-      .job .org{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.06em;color:var(--red);margin:2px 0 7px;}
-      .job p{margin:0;font-size:14px;color:#33302a;max-width:64ch;}
-      .job ul{margin:7px 0 0;padding-left:17px;font-size:14px;color:#33302a;}
-      .job li{margin:3px 0;}
-
-      .cols{display:grid;grid-template-columns:1fr 1fr;gap:0 44px;}
-      .ci{display:flex;justify-content:space-between;gap:14px;padding:8px 0;border-top:1px dotted var(--ink-2);font-size:14px;align-items:baseline;}
-      .ci:first-of-type{border-top:0;}
-      .ci b{font-weight:700;}
-      .ci small{display:block;color:var(--ink-2);font-size:12.5px;}
-      .ci .yr{font-family:var(--f-mono);font-size:11px;color:var(--ink-2);white-space:nowrap;}
-      .stack{font-size:14px;max-width:70ch;margin:0;}
-      .stack b{font-weight:700;}
-
-      .foot{margin-top:34px;border-top:3.5px solid var(--ink);padding-top:12px;display:flex;justify-content:space-between;gap:14px;font-family:var(--f-mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2);flex-wrap:wrap;}
-
-      .printbar{position:fixed;right:22px;bottom:22px;display:flex;gap:10px;}
-      .printbar a,.printbar button{font-family:var(--f-mono);font-size:12px;letter-spacing:.06em;background:var(--red);color:#fff;border:0;padding:12px 18px;cursor:pointer;}
-      .printbar a{background:transparent;color:var(--paper);border:1.5px solid var(--paper);}
-      @media (hover:hover){.printbar button:hover{background:#a82408;}}
-
-      @media (max-width:640px){
-        /* padding-bottom abre espaço pro printbar (cobria o rodapé — Lote 0) */
-        .page{padding:34px 22px 120px;margin:0;}
-        .job{grid-template-columns:1fr;gap:4px;}
-        .cols{grid-template-columns:1fr;}
-        /* no celular a barra fica sobre a folha clara: o link precisa de tinta
-           (era papel sobre papel = invisível) e a barra ancora nas margens */
-        .printbar{left:22px;right:22px;justify-content:space-between;}
-        .printbar a{color:var(--ink);border-color:var(--ink);}
-      }
-      @media (pointer:coarse){
-        .contacts a{position:relative;}
-        .contacts a::after{content:"";position:absolute;inset:-10px -4px;}
-      }
-      @page{size:A4;margin:11mm 12mm;}
-      @media print{
-        body{background:#fff;}
-        .page{margin:0;max-width:none;box-shadow:none;padding:8mm 4mm 0;}
-        .printbar{display:none;}
-        .job,.ci{break-inside:avoid;}
-        h2{break-after:avoid;}
-      }
-    </style>
-  </head>
-  <body>
-    <main class="page" data-screen-label="CV">
-      <div class="meta">
-        <span>Currículo — rev. 06/2026</span>
-        <span>Fortaleza, CE — Brasil</span>
-      </div>
-
+  <header class="topo">
+    <div>
       <h1>Eduardo Genes</h1>
-      <p class="role">Desenvolvedor full stack · <b>front-end e UX</b></p>
-
-      <div class="contacts">
-        <span
-          ><b>@</b><a
-            href="mailto:eduardogenes95@gmail.com"
-            data-umami-event="email_click"
-            data-umami-event-placement="cv">eduardogenes95@gmail.com</a
-          ></span
-        >
-        <span><b>tel</b><a href="tel:+5585981097155" data-umami-event="phone_click">+55 85 98109-7155</a></span>
-        <span
-          ><b>in</b><a
-            href="https://linkedin.com/in/eduardogenes"
-            target="_blank"
-            rel="noopener"
-            data-umami-event="social_click"
-            data-umami-event-network="linkedin">/in/eduardogenes</a
-          ></span
-        >
-        <span
-          ><b>gh</b><a
-            href="https://github.com/eduardogenes"
-            target="_blank"
-            rel="noopener"
-            data-umami-event="social_click"
-            data-umami-event-network="github">@eduardogenes</a
-          ></span
-        >
-      </div>
-
-      <h2>Resumo</h2>
-      <p class="lead">
-        Desenvolvedor full stack na IMTS Group, com ofício de front-end: construo o produto inteiro, do dado à
-        tela, e cuido do acabamento da interface. React, Angular, TypeScript e Node no dia a dia. Antes do código,
-        trabalhei com auditoria pública e gestão de receitas de hotel, onde fiz minha primeira ferramenta em uso
-        real. Inglês C1.
-      </p>
-
-      <h2>Experiência</h2>
-      <div class="job">
-        <div class="when">08/2025 — atual</div>
-        <div>
-          <h3>Desenvolvedor Full Stack Trainee</h3>
-          <div class="org">IMTS Group — Fortaleza, CE</div>
-          <p>
-            Software house com projetos para diferentes clientes — stack varia por projeto: React, Angular,
-            TypeScript, Node, Python.
-          </p>
-          <ul>
-            <li>
-              Maior projeto: plataforma educacional multitenant usada por colégios pelo Brasil. Desenvolvi a
-              experiência do aluno do zero e melhorei fluxos e padrões de interface no painel admin.
-            </li>
-            <li>
-              Desenvolvimento front e full stack: APIs REST, regras de negócio, autenticação Google e
-              permissões por nível.
-            </li>
-          </ul>
-        </div>
-      </div>
-      <div class="job">
-        <div class="when">2025 — atual</div>
-        <div>
-          <h3>Desenvolvedor Web — Freelance</h3>
-          <div class="org">clientes e projetos próprios</div>
-          <ul>
-            <li>
-              W.VIANA Arquitetura: site institucional em produção — Next.js, domínio próprio, DNS, performance,
-              SEO técnico (<a href="https://wvianaarquitetura.com.br" target="_blank" rel="noopener"
-                >wvianaarquitetura.com.br</a
-              >).
-            </li>
-            <li>Aplicações web de produto: dashboards, filtros avançados, protótipos com design system próprio.</li>
-          </ul>
-        </div>
-      </div>
-      <div class="job">
-        <div class="when">03/2023 — 11/2024</div>
-        <div>
-          <h3>Analista de Gestão de Receitas</h3>
-          <div class="org">Nano Hotéis</div>
-          <p>
-            Análise de dados entre operação e presença digital; criei uma ferramenta interna que automatizou
-            cálculos de reservas, reduzindo erros e retrabalho, e mantive o site da rede.
-          </p>
-        </div>
-      </div>
-      <div class="job">
-        <div class="when">02/2020 — 01/2023</div>
-        <div>
-          <h3>Articulador Fiscal</h3>
-          <div class="org">Casa Civil / COPOL — Governo do Ceará</div>
-          <p>
-            Auditorias, organização documental e relatórios técnicos.
-          </p>
-        </div>
-      </div>
-
-      <h2>Caixa de ferramentas</h2>
-      <p class="stack">
-        <b>Linguagens &amp; front:</b> JavaScript · TypeScript · React · Next.js · Angular · Tailwind · SCSS ·
-        Vite&ensp;<b>Back &amp; dados:</b> Node.js · APIs REST · SQL / MySQL · Supabase&ensp;<b>Ferramentas:</b>
-        Git · Figma · Vercel · Cloudflare · AWS
-      </p>
-
-      <div class="cols">
-        <div>
-          <h2>Formação</h2>
-          <div class="ci">
-            <span><b>Análise e Desenvolvimento de Sistemas</b><small>Universidade Estácio de Sá · concluída</small></span><span
-              class="yr">jul/2026</span
-            >
-          </div>
-          <div class="ci">
-            <span><b>Inglês C1</b><small>leitura, escrita e conversação</small></span><span class="yr">—</span>
-          </div>
-        </div>
-        <div>
-          <h2>Certificações</h2>
-          <div class="ci">
-            <span><b>AWS Cloud Practitioner</b><small>Escola da Nuvem · Amazon re/Start</small></span><span
-              class="yr">2025</span
-            >
-          </div>
-          <div class="ci">
-            <span><b>Curso.dev</b><small>Filipe Deschamps</small></span><span class="yr">2025</span>
-          </div>
-          <div class="ci">
-            <span><b>DevOps</b><small>Atlântico Avanti</small></span><span class="yr">2023</span>
-          </div>
-          <div class="ci">
-            <span><b>Full-Stack Web</b><small>Infinity School</small></span><span class="yr">2022</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="foot">
-        <span>portfólio completo: egenes.dev</span>
-        <span>rev. 06/2026 — feito à mão, como o resto</span>
-      </div>
-    </main>
-
-    <div class="printbar">
-      <a href="/">← portfólio</a>
-      <button onclick="window.print()">imprimir / salvar PDF</button>
+      <p class="titulo">Desenvolvedor full stack · front-end e UX</p>
     </div>
-  </body>
-</html>
+    <svg class="simbolo" viewBox="0 0 102 96" aria-hidden="true"><circle cx="6" cy="6" r="6" fill="#1E1A14"/><circle cx="96" cy="6" r="6" fill="#1E1A14"/><rect x="22" y="0" width="58" height="12" rx="6" fill="#E38D3D"/><circle cx="6" cy="34" r="6" fill="#1E1A14"/><circle cx="96" cy="34" r="6" fill="#1E1A14"/><rect x="42" y="28" width="38" height="12" rx="6" fill="#51B67A"/><circle cx="6" cy="62" r="6" fill="#1E1A14"/><circle cx="96" cy="62" r="6" fill="#1E1A14"/><rect x="22" y="56" width="38" height="12" rx="6" fill="#51B67A"/><circle cx="6" cy="90" r="6" fill="#1E1A14"/><circle cx="96" cy="90" r="6" fill="#1E1A14"/><rect x="22" y="84" width="58" height="12" rx="6" fill="#E38D3D"/></svg>
+  </header>
+  <p class="contato">
+    <span>Fortaleza, CE · remoto, híbrido ou presencial · aberto a mudança</span>
+    <span><a href="mailto:eduardogenes95@gmail.com" data-umami-event="email_click" data-umami-event-placement="cv">eduardogenes95@gmail.com</a></span>
+    <span><a href="tel:+5585981097155" data-umami-event="phone_click">+55 85 98109-7155</a></span>
+    <span><a href="/">egenes.dev</a></span>
+    <span><a href="https://linkedin.com/in/eduardogenes" target="_blank" rel="noopener" data-umami-event="social_click" data-umami-event-network="linkedin">linkedin.com/in/eduardogenes</a></span>
+    <span><a href="https://github.com/eduardogenes" target="_blank" rel="noopener" data-umami-event="social_click" data-umami-event-network="github">github.com/eduardogenes</a></span>
+  </p>
+
+  <h2>Resumo</h2>
+  <p class="resumo">
+    Desenvolvedor full stack com ofício de front-end: Angular e React com TypeScript na tela, Node e Postgres por
+    trás. Na IMTS Group, levo módulos inteiros do requisito à produção, com migrations, testes e conversa direta com
+    quem usa. Fora dela, entrego sistemas para clientes conduzindo agentes de código (Claude Code, Codex):
+    arquitetura, revisão, testes e deploy são meus.
+  </p>
+
+  <h2>Experiência</h2>
+
+  <section class="exp">
+    <div class="cab"><h3>Desenvolvedor Full Stack Trainee <span class="org">· IMTS Group</span></h3><span class="quando">ago/2025 – atual</span></div>
+    <p class="contexto">Software house. SIG (gestão interna): 5º de ~28 contribuidores, 82 migrations, 148 testes em Jest, 40+ PRs integrados.</p>
+    <ul>
+      <li><b>Desenvolvi a maior parte do módulo de Viagens</b> do SIG (140 de ~230 commits; Angular 17, Node, Postgres), em produção desde out/2026: solicitação, cotação, aprovação, pagamento e prestação de contas com leitura de comprovante por IA. Triei o teste exploratório do QA, conduzi a reunião de entrega e fechei regras com o Financeiro.</li>
+      <li><b>Maior contribuidor do hub do aluno do Método TRON</b> (LMS white-label com 13 instâncias de clientes; Angular 20, PrimeNG, Tailwind), com 36% dos commits: autenticação, player, quiz, fórum, design system e login animado em Rive por instância. Hoje redesenho o hub, com tokens de contraste gerados da cor de cada marca.</li>
+      <li><b>Recompensas:</b> participei da modelagem (propus multiplicador de moedas por categoria e recálculo de itens) e fiz front-end, serviço de resgate, migrations e um PDV com QR Code.</li>
+      <li><b>Construí o shell do SIG</b> (dock, launchpad, header e abas com estado persistente) e evoluí a camada compartilhada: classes-base herdadas por 198 páginas, estilos e providers globais, com Claude Code para mapear o impacto e propagar o padrão.</li>
+      <li><b>Base de Conhecimento:</b> permissão por registro aplicada antes da busca, busca semântica com embeddings e pgvector, reordenação por LLM com fallback textual, versionamento e assistentes de documentação.</li>
+      <li><b>Cardápio digital FIVØ</b> (no ar; Angular 18, 3D/AR): PDFs de 25 MB para 3–4 MB e cadastro no programa de fidelidade pelo WhatsApp, com cartão e QR Code, já usado por clientes.</li>
+    </ul>
+  </section>
+
+  <section class="exp">
+    <div class="cab"><h3>Desenvolvedor Web <span class="org">· Freelance (egenes)</span></h3><span class="quando">mar/2026 – atual</span></div>
+    <ul>
+      <li><b>W.VIANA Arquitetura</b> (no ar): site e painel feitos sozinho em Next.js e Supabase, com login Google por papéis, auditoria com diff, publicação sem redeploy, leads com rate-limit e backup semanal automatizado.</li>
+      <li><b>Mulheres Antes de Tudo</b> (comunidade por assinatura em PWA; Next.js, Supabase com RLS e MFA, Docker em VPS): defini arquitetura e segurança em 61 ADRs e conduzi agentes de código na implementação, revisando os 117 PRs. CI com Playwright em Chromium e WebKit, testes de RLS e restauração de backup. Teste de carga (k6): 100 usuárias simultâneas, 0 erros; p95 de 1,42 s para 0,66 s.</li>
+    </ul>
+  </section>
+
+  <section class="exp">
+    <div class="cab"><h3>Instrutor de programação <span class="org">· CodeLab Social</span></h3><span class="quando">2026 – atual</span></div>
+    <ul>
+      <li>Aulas presenciais de front-end e de Node.js com Express para turma de 7 iniciantes; planejo o curso e produzo slides e desafios.</li>
+    </ul>
+  </section>
+
+  <p class="antes"><b>Antes do código:</b> Analista de Gestão de Receitas na Nano Hotéis (mar/2023 – nov/2024), onde fiz minha primeira ferramenta em uso real, de orçamento de hospedagem; Articulador Fiscal na Casa Civil do Governo do Ceará (fev/2020 – jan/2023).</p>
+
+  <h2>Projetos</h2>
+  <ul>
+    <li><b>Lastro</b> (PWA offline de treino e alimentação; Preact, Supabase): servidor MCP próprio com OAuth para conectar o app a assistentes de IA, estimativa de pose com MediaPipe no navegador e fila de agentes (Codex implementa, Claude revisa).</li>
+    <li><b>Observabilidade dos meus sistemas:</b> Better Stack, Sentry, Grafana Cloud com OpenTelemetry e smoke tests em Playwright a cada 15 min, com metas de disponibilidade e runbook.</li>
+  </ul>
+
+  <h2>Competências</h2>
+  <dl class="comp">
+    <dt>Front-end</dt><dd>Angular 17–20 (Signals, RxJS), React, Next.js, TypeScript, Nx, PrimeNG, Tailwind, SCSS, PWA, acessibilidade</dd>
+    <dt>Back-end e dados</dt><dd>Node.js, Express, APIs REST, TypeORM, Drizzle, Zod, PostgreSQL, pgvector, Supabase (RLS), migrations</dd>
+    <dt>Qualidade e entrega</dt><dd>Jest, Playwright (E2E), k6, CI/CD com GitHub Actions, code review, Docker, VPS, Vercel, Cloudflare, Sentry</dd>
+    <dt>IA</dt><dd>Claude Code, Codex, agentes de código com revisão, Agent Skills, MCP, embeddings, LLM em produto</dd>
+  </dl>
+
+  <h2>Formação</h2>
+  <p class="form"><b>Tecnólogo em Análise e Desenvolvimento de Sistemas</b> · Universidade Estácio de Sá · 2026 · CR 9,63/10 &nbsp;·&nbsp; <b>Inglês</b> avançado (C1)<br><b>Cursos:</b> AWS re/Start · Cloud Practitioner (Escola da Nuvem), curso.dev, DevOps (Atlântico Avanti), Full-Stack (Infinity School)</p>
+
+  <footer class="rodape"><span>Projetos e detalhes: egenes.dev</span><span>Código com DNA de quem usa.</span></footer>
+</main>
+</Cv>
