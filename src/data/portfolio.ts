@@ -217,10 +217,10 @@ export const EDUCATION: CredItem[] = [
 ];
 
 export const CERTS: CredItem[] = [
-  { main: 'AWS re/Start · Cloud Practitioner', sub: { pt: 'Escola da Nuvem', en: 'Escola da Nuvem' }, year: '2025' },
+  { main: 'AWS re/Start Graduate', sub: { pt: 'Amazon Web Services · Escola da Nuvem', en: 'Amazon Web Services · Escola da Nuvem' }, year: '2025' },
   { main: 'Curso.dev', sub: { pt: 'Desenvolvimento de Software · Filipe Deschamps', en: 'Software Development · Filipe Deschamps' }, year: '2025' },
   { main: 'DevOps', sub: { pt: 'Atlântico Avanti', en: 'Atlântico Avanti' }, year: '2023' },
-  { main: { pt: 'Desenvolvimento Web Full-Stack', en: 'Full-Stack Web Development' }, sub: { pt: 'Infinity School', en: 'Infinity School' }, year: '2022' },
+  { main: { pt: 'Desenvolvimento Web Full-Stack', en: 'Full-Stack Web Development' }, sub: { pt: 'Digital College', en: 'Digital College' }, year: '2022' },
 ];
 
 /* meta por projeto no índice (tipo + ano) */
